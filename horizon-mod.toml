@@ -1,0 +1,111 @@
+id = "minihud"
+name = "MiniHUD"
+version = "0.41.3-h1"
+authors = ["masa (original)", "sakura-ryoko (original)", "ItsTheLemon (Horizon port)"]
+license = "LGPL-3.0"
+api = "0.2"
+side = "client"
+namespaces = ["minihud_malilib"]
+capabilities = ["registries"]
+description = "Shows the info lines you choose and draws overlays such as light levels and ranges in the world. Unofficial Horizon port of MiniHUD by masa and sakura-ryoko, https://github.com/sakura-ryoko/minihud."
+credits = "Original mod: MiniHUD by masa and sakura-ryoko, https://modrinth.com/mod/minihud"
+homepage = "https://github.com/ItsTheLemon/horizon-minihud"
+
+[dependencies]
+tweakermore = { version = "^3.34.0-h1", optional = true }
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[native.mixin]]
+id = "engine"
+target = "horizon_client::game::scoreboard::Game<'_>::draw_tab_list"
+kind = "HEAD"
+helper = "src/mixin/engine.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "self" },
+]
+
+[[native.mixin]]
+id = "engine_hidden"
+target = "horizon_client::game::scoreboard::Game<'_>::skins_frame_without_tab_list"
+kind = "HEAD"
+helper = "src/mixin/engine_hidden.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "self" },
+]
+
+[[native.mixin]]
+id = "overlay_key"
+target = "horizon_client::game::overlay::Game<'_>::overlay_key"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/overlay_key.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "key", ty = "KeyCode", value = "key" },
+]
+
+[[native.module]]
+id = "debug_stats"
+file = "crates/horizon-client/src/game/interface/debug_lines.rs"
+name = "minihud_debug"
+source = "src/mixin/debug_stats.rs"
+
+[[native.module]]
+id = "remote_entity"
+file = "crates/horizon-client/src/game/modding/native_entity_data.rs"
+name = "minihud_entity"
+source = "src/mixin/remote_entity.rs"
+
+[[native.module]]
+id = "maps"
+file = "crates/horizon-client/src/game/blocks/maps/mod.rs"
+name = "minihud_maps"
+source = "src/mixin/maps.rs"
+
+[[native.mixin]]
+id = "apply_packet"
+target = "horizon_client::game::remote::Game<'_>::apply_packet"
+kind = "HEAD"
+helper = "src/mixin/apply_packet.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "packet", ty = "&C", value = "&packet" },
+]
+
+[[native.mixin]]
+id = "server_level"
+target = "horizon_client::game::natural_spawning::Game<'_>::spawning_players"
+kind = "HEAD"
+helper = "src/mixin/server_level.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+]
+
+[[native.mixin]]
+id = "variants"
+target = "horizon_client::game::stations::Game<'_>::build_stack_tooltip_lines"
+kind = "HEAD"
+helper = "src/mixin/variants.rs"
+bindings = [
+    { name = "stack", ty = "&ItemStack", value = "stack" },
+]
+
+[[native.mixin]]
+id = "subtitles"
+target = "horizon_client::game::subtitle_hud::Game<'_>::draw_subtitles"
+kind = "WRAP_OPERATION"
+selector = "hud_layout::paint"
+require = 1
+ordinal = 0
+helper = "src/mixin/subtitles.rs"
+bindings = [
+    { name = "batch", ty = "&mut HudBatch", value = "$arg0" },
+    { name = "atlas", ty = "&horizon_client::hud::HudAtlas", value = "$arg1" },
+    { name = "draws", ty = "&Vec<horizon_client::hud_layout::GuiDraw>", value = "$arg2" },
+    { name = "original", ty = "impl FnOnce(&mut HudBatch, &horizon_client::hud::HudAtlas, &Vec<horizon_client::hud_layout::GuiDraw>) -> ()", value = "$operation" },
+]
+

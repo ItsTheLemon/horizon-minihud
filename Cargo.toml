@@ -1,0 +1,12 @@
+[package]
+name = "mod-minihud"
+version = "0.41.3"
+edition = "2024"
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+flate2 = "1"
+log = "0.4"
+
+[package.metadata.horizon]
+sdk = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
