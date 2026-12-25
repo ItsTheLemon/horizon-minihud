@@ -14,6 +14,7 @@ A port of the Fabric mod [MiniHUD](https://modrinth.com/mod/minihud) by **masa a
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [0.41.3-h3](https://github.com/ItsTheLemon/horizon-minihud/releases/tag/v0.41.3-h3) | [minihud-0.41.3-h3.hmod](https://github.com/ItsTheLemon/horizon-minihud/releases/download/v0.41.3-h3/minihud-0.41.3-h3.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [0.41.3-h2](https://github.com/ItsTheLemon/horizon-minihud/releases/tag/v0.41.3-h2) | [minihud-0.41.3-h2.hmod](https://github.com/ItsTheLemon/horizon-minihud/releases/download/v0.41.3-h2/minihud-0.41.3-h2.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [0.41.3-26.3-h2](https://github.com/ItsTheLemon/horizon-minihud/releases/tag/v0.41.3-26.3-h2) | [minihud-0.41.3-26.3-h2.hmod](https://github.com/ItsTheLemon/horizon-minihud/releases/download/v0.41.3-26.3-h2/minihud-0.41.3-26.3-h2.hmod) |
 
