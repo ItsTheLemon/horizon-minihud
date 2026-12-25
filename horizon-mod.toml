@@ -1,6 +1,6 @@
 id = "minihud"
 name = "MiniHUD"
-version = "0.41.3-26.3-h1"
+version = "0.41.3-h2"
 authors = ["masa (original)", "sakura-ryoko (original)", "ItsTheLemon (Horizon port)"]
 license = "LGPL-3.0"
 api = "0.2"
